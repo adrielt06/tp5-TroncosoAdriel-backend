@@ -9,12 +9,18 @@ const app = express();
 app.use(express.json());
 app.use(cors({origin: 'http://localhost:4200'}));
 
+//Cargar documentación de Swagger
+const swaggerUi = require('swagger-ui-express');
+const swaggerFile = require('./swagger_output.json');
+
 // Setear el puerto
 app.set('port', process.env.PORT || 3000);
 
 // Rutas
 const socioRoutes = require('./src/routes/punto1/socio.route');
 app.use('/api/socios', socioRoutes);
+
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerFile));
 
 //Sincronizar la base de datos
 sequelize.sync({ force:false })
