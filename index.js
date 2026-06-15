@@ -19,8 +19,15 @@ app.set('port', process.env.PORT || 3000);
 // Rutas
 const socioRoutes = require('./src/routes/punto1/socio.route');
 app.use('/api/socios', socioRoutes);
+
 const transaccionRoutes = require('./src/routes/punto2/transaccion.route');
 app.use('/api/transacciones', transaccionRoutes);
+
+const empleadoRoutes = require('./src/routes/punto3/empleado.route');
+app.use('/api/empleados', empleadoRoutes);
+
+const publicacionRoutes = require('./src/routes/punto3/publicacion.route');
+app.use('/api/publicaciones', publicacionRoutes);
 
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerFile));
 

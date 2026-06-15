@@ -15,6 +15,14 @@
     {
       "name": "Transacciones",
       "description": "Operaciones relacionadas con las transacciones"
+    },
+    {
+      "name": "Empleados",
+      "description": "Operaciones relacionadas con los empleados"
+    },
+    {
+      "name": "Publicaciones",
+      "description": "Operaciones relacionadas con las publicaciones"
     }
   ],
   "schemes": [
@@ -239,6 +247,211 @@
           }
         }
       }
+    },
+    "/api/empleados/": {
+      "post": {
+        "tags": [
+          "Empleados"
+        ],
+        "summary": "Crear un empleado",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Empleado"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Empleado creado exitosamente"
+          },
+          "400": {
+            "description": "Error en los datos enviados"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Empleados"
+        ],
+        "summary": "Obtener todos los empleados",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Lista de empleados"
+          },
+          "400": {
+            "description": "Error en la solicitud"
+          }
+        }
+      }
+    },
+    "/api/empleados/{id}": {
+      "get": {
+        "tags": [
+          "Empleados"
+        ],
+        "summary": "Obtener un empleado por ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Empleado encontrado"
+          },
+          "400": {
+            "description": "Error en la solicitud"
+          },
+          "404": {
+            "description": "Empleado no encontrado"
+          }
+        }
+      }
+    },
+    "/api/publicaciones/": {
+      "post": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Crear una publicación",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Publicacion"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Publicacion creada exitosamente"
+          },
+          "400": {
+            "description": "Error en los datos enviados"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Obtener todas las publicaciones (incluye el empleado)",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Lista de publicaciones"
+          },
+          "500": {
+            "description": "Error interno del servidor"
+          }
+        }
+      }
+    },
+    "/api/publicaciones/{id}": {
+      "delete": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Eliminar una publicación",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Publicacion eliminada exitosamente"
+          },
+          "404": {
+            "description": "Publicacion no encontrada"
+          },
+          "500": {
+            "description": "Error interno del servidor"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Actualizar una publicación",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Publicacion"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Publicacion actualizada exitosamente"
+          },
+          "404": {
+            "description": "Publicacion no encontrada"
+          },
+          "500": {
+            "description": "Error interno del servidor"
+          }
+        }
+      }
+    },
+    "/api/publicaciones/buscar": {
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Buscar publicaciones por titulo y/o vigencia",
+        "description": "",
+        "parameters": [
+          {
+            "name": "titulo",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "vigente",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de publicaciones filtradas"
+          },
+          "500": {
+            "description": "Error interno del servidor"
+          }
+        }
+      }
     }
   },
   "definitions": {
@@ -293,6 +506,56 @@
         "emailCliente": {
           "type": "string",
           "example": "cliente@ejemplo.com"
+        }
+      }
+    },
+    "Empleado": {
+      "type": "object",
+      "properties": {
+        "apellido": {
+          "type": "string",
+          "example": "Gómez"
+        },
+        "nombre": {
+          "type": "string",
+          "example": "María"
+        },
+        "dni": {
+          "type": "string",
+          "example": "30123456"
+        },
+        "email": {
+          "type": "string",
+          "example": "maria.gomez@ejemplo.com"
+        }
+      }
+    },
+    "Publicacion": {
+      "type": "object",
+      "properties": {
+        "titulo": {
+          "type": "string",
+          "example": "Nueva sede inaugurada"
+        },
+        "contenido": {
+          "type": "string",
+          "example": "Hoy abrimos nuestra nueva sede en el centro."
+        },
+        "imagenAsociada": {
+          "type": "string",
+          "example": "data:image/png;base64,..."
+        },
+        "fechaPublicacion": {
+          "type": "string",
+          "example": "2026-06-15"
+        },
+        "vigente": {
+          "type": "boolean",
+          "example": true
+        },
+        "empleadoId": {
+          "type": "number",
+          "example": 1
         }
       }
     }
