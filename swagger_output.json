@@ -11,6 +11,10 @@
     {
       "name": "Socios",
       "description": "Operaciones relacionadas con los socios"
+    },
+    {
+      "name": "Transacciones",
+      "description": "Operaciones relacionadas con las transacciones"
     }
   ],
   "schemes": [
@@ -137,6 +141,104 @@
           }
         }
       }
+    },
+    "/api/transacciones/": {
+      "post": {
+        "tags": [
+          "Transacciones"
+        ],
+        "summary": "Crear una transacción",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Transaccion"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Transacción creada exitosamente"
+          },
+          "400": {
+            "description": "Error en los datos enviados"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Transacciones"
+        ],
+        "summary": "Obtener todas las transacciones",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Lista de transacciones"
+          },
+          "400": {
+            "description": "Error en la solicitud"
+          }
+        }
+      }
+    },
+    "/api/transacciones/email/{email}": {
+      "get": {
+        "tags": [
+          "Transacciones"
+        ],
+        "summary": "Obtener transacciones por email del cliente",
+        "description": "",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de transacciones del cliente"
+          },
+          "400": {
+            "description": "Error en la solicitud"
+          }
+        }
+      }
+    },
+    "/api/transacciones/idioma/{idiomaOrigen}/{idiomaDestino}": {
+      "get": {
+        "tags": [
+          "Transacciones"
+        ],
+        "summary": "Obtener transacciones por idioma origen y destino",
+        "description": "",
+        "parameters": [
+          {
+            "name": "idiomaOrigen",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "idiomaDestino",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de transacciones por idioma"
+          },
+          "400": {
+            "description": "Error en la solicitud"
+          }
+        }
+      }
     }
   },
   "definitions": {
@@ -166,6 +268,31 @@
         "activo": {
           "type": "boolean",
           "example": false
+        }
+      }
+    },
+    "Transaccion": {
+      "type": "object",
+      "properties": {
+        "idiomaOrigen": {
+          "type": "string",
+          "example": "es"
+        },
+        "textoOrigen": {
+          "type": "string",
+          "example": "Hola mundo"
+        },
+        "idiomaDestino": {
+          "type": "string",
+          "example": "en"
+        },
+        "textoDestino": {
+          "type": "string",
+          "example": "Hello world"
+        },
+        "emailCliente": {
+          "type": "string",
+          "example": "cliente@ejemplo.com"
         }
       }
     }

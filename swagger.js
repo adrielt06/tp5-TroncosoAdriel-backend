@@ -12,6 +12,10 @@ const doc = {
         {
             name: 'Socios',
             description: 'Operaciones relacionadas con los socios'
+        },
+        {
+            name: 'Transacciones',
+            description: 'Operaciones relacionadas con las transacciones'
         }
     ],
     definitions: {
@@ -22,6 +26,13 @@ const doc = {
             dni: "12345678",
             numeroSocio: 1,
             activo: false
+        },
+        Transaccion: {
+            idiomaOrigen: "es",
+            textoOrigen: "Hola mundo",
+            idiomaDestino: "en",
+            textoDestino: "Hello world",
+            emailCliente: "cliente@ejemplo.com"
         }
     }
 };
